@@ -1,0 +1,38 @@
+# WaFIR — All-in-one Image Restoration
+# Reviewer environment: only the packages needed to run train.py / test.py.
+#
+# Create:   conda env create -f environment.yml
+# Activate: conda activate wafir
+#
+# GPU build below targets CUDA 12.8 (cu128). For another CUDA version, change
+# the --extra-index-url to the matching wheel index (e.g. .../whl/cu121).
+# CPU only: use .../whl/cpu.
+
+name: wafir
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # --- PyTorch (CUDA 12.8) ---
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.9.1
+      - torchvision==0.24.1
+
+      # --- Training framework / logging ---
+      - lightning==2.6.1
+      - wandb==0.21.0
+      - ultralytics-thop==2.0.18   # provides the `thop` module (FLOPs profiling)
+
+      # --- Numerics / image IO ---
+      - numpy==2.2.6
+      - scipy==1.15.3
+      - scikit-image==0.25.2
+      - sk-video==1.1.10
+      - pillow==11.1.0
+      - einops==0.8.1
+      - matplotlib==3.8.4
+      - tqdm==4.65.2

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+data/
+test/
+train_ckpt/
+ckpt/
+output/
+wandb/
+logs/
+*.ckpt
+*.pth
