@@ -1,6 +1,6 @@
-# WaFIR++: Replacing Low-Dimensional Attention with a Spectral Filter for All-in-One Image Restoration
+# SpecIR: Degradation-Aware Spectral Filtering for All-in-One Image Restoration
 
-Official code of WaFIR++ (17.2M parameters). WaFIR++ keeps the PromptIR macro-architecture but
+Official code of SpecIR (17.2M parameters). SpecIR keeps the PromptIR macro-architecture but
 replaces the transposed attention (MDTA) of every Transformer block by an **input-conditioned polar
 spectral filter**, and adds a **wavelet spectral block** (Haar DWT, filters routed per subband and
 region) at the 1/2, 1/4 and 1/8 decoder scales. One network removes noise, rain and haze
@@ -42,7 +42,7 @@ Five degradations (+ GoPro deblurring, LOL low-light):
 ```bash
 DEBLUR_DIR=data/Train/GOPRO_Large/train ENHANCE_DIR=data/Train/LOL/our485 bash scripts/run_L17_5d.sh
 ```
-The WaFIR++ configuration is
+The SpecIR configuration is
 `--spmoe_layers 3 --spmoe_version 2 --spmoe_replace_dim --spmoe_replace_dim_levels 3 --prompt_size_cap 16 --drop_dead_layers --token_mixer spectral --ffn_expansion 2.0`.
 The small versions only change `--num_blocks`.
 
