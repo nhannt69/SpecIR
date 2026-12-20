@@ -58,7 +58,20 @@ python test.py --mode 3 --ckpt_name <ckpt> \
 ```
 
 ## Pretrained models
-Checkpoints of the three- and five-degradation models will be released with the paper.
+Download from the [v1.0 release](https://github.com/nhannt69/SpecIR/releases/tag/v1.0) (network weights only; SHA-256 in `SHA256SUMS.txt`).
+
+| File | Setting | Blocks (`--num_blocks`) | Params | Result in the paper (PSNR, dB) |
+|---|---|---|---|---|
+| `SpecIR_NHR.pth` | noise + haze + rain | 4 6 6 8 | 17.23M | 32.71 average (Table II) |
+| `SpecIR-S_NHR.pth` | noise + haze + rain | 6 6 3 1 | 9.38M | 32.59 average (Table II) |
+| `SpecIR-S2_NHR.pth` | noise + haze + rain | 4 6 2 2 | 9.60M | 32.58 average (Table II) |
+| `SpecIR_NHRBL.pth` | + blur + low light | 4 6 6 8 | 17.23M | 30.48 average (Table III) |
+| `SpecIR_single_denoise.pth` | denoising only | 4 6 6 8 | 17.23M | One-by-One table (supplementary) |
+| `SpecIR_single_derain.pth` | deraining only | 4 6 6 8 | 17.23M | One-by-One table (supplementary) |
+| `SpecIR_single_dehaze.pth` | dehazing only | 4 6 6 8 | 17.23M | One-by-One table (supplementary) |
+
+Pass the file with `--ckpt_name <path>` to `test.py` together with the SpecIR flags above; for the small
+versions add `--num_blocks 6 6 3 1` (SpecIR-S) or `--num_blocks 4 6 2 2` (SpecIR-S2).
 
 ## Acknowledgement
 Built on [PromptIR](https://github.com/va1shn9v/PromptIR) and [Restormer](https://github.com/swz30/Restormer).
